@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Zero1 Pizzaria Delivery. Confira nosso cardápio, combos e promoções.">
+    <title>Zero1 Pizzaria Delivery</title>
+    <link rel="icon" href="assets/img/logo.png">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+
+</head>
+<body>
+      <main class = "container">
+            <header class = "perfil">
+                   <div class="logo">
+            <img src="assets/img/logo.png"
+                 alt="Logo Zero1 Pizzaria Delivery">
+        </div>
+        <h1>@zero1_pizzaria</h1>
+        <p class="descricao">
+            <i class="fa-solid fa-location-dot"></i>
+            Recife, PE • A mais recheada da Zona Oeste!
+        </p>
+        <div class="status" id="status" role="status">
+            <span class="indicador" id="indicador"></span>
+            <span id="status-texto">
+                  Verificando horário....
+            </span>
+
+            <span class="entrega">
+                   • Entrega rápida
+            </span>
+
+        </div>
+
+            </header>
+      
+            <nav class="links" aria-label="Links da pizzaria">
+                  <a href="#" class="link*cardapio principal" data-config="cardapio">
+                        <span class="tag">Peça Aqui</span>
+                        <i class="fa-solid fa-pizza-slice icone"></i>
+
+                  <div class="link-texto">
+                       <h2>
+                        Cardápio Digital &amp; Pedido Online
+                       </h2>
+                  <p>Peça direto pelo site e ganhe desconto</p>
+                  </div>
+                  <i class="fa-solid fa-chevron-right seta"></i>
+                  </a>
+
+                  <a href="#" class="link-card whatsapp" data-config="whatsapp">
+                         <i class="fa-brands fa-whatsapp icone"></i>
+                         <div class="link-texto">
+                              <h2>Pedir pelo whatsapp</h2>
+                              <p>Atendimento direto com a nossa equipe</p>
+                         </div>
+                          <i class="fa-solid fa-chevron-right seta"></i>
+                  </a>
+                  <a href="#" class="link-card promocoes" data-config="promocoes">
+                         <i class="fa-solid fa-fire icone"></i>
+                         <div class="link-texto">
+                              <h2>Combo &amp; Promoção da Semana</h2>
+                              <p>Confira as ofertas exclusivas de hoje</p>
+                         </div>
+                         <i class="fa-solid fa-chevron-right seta"></i>
+                  </a>
+                  <button type="button" class="link-card" data-modal="entrega-modal">
+                        <i class="fa-solid fa-motorcycle icone"></i>
+                        <div class="link-texto">
+                              <h2>Taxas e Área de entrega</h2>
+                              <p>Consulte bairros atendidos e tempos de entrega</p>
+                        </div>
+                   <i class="fa-solid fa-chevron-right seta"></i>
+                  </button>
+
+               <button type="button" class="link-card" data-modal="horario-modal">
+                   <i class="fa-regular fa-clock icone"></i>
+                   <div class="link-texto">
+                        <h2>Horário de Atendimento</h2>
+                        <p>Terça a Domingo • 18:00 às 23:30</p>
+                   </div>
+                   <i class="fa-solid fa-chevron-right seta"></i>
+               </button>
+
+               <a href="#" class="link-card avaliacao" data-config="avaliacao">
+                  <i class="fa-solid fa-star icone"></i>
+                  <div class="link-texto">
+                        <h2>Deixe sua Avaliação</h2>
+                        <p>Sua opnião é muito importante para nós</p>
+                  </div>
+                   <i class="fa-solid fa-chevron-right seta"></i>
+               </a>
+            </nav>
+            <div class="redes-sociais">
+                  <a href="#" data-config="instagram" aria-label="Instagram">
+                          <i class="fa-brands fa-instagram"></i>
+                  </a>
+                  <a href="#" data-config="whatsapp" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+                  </a>
+                  <a href="#" data-config="telefone" aria-label="Telefone">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+            </div>
+
+            <footer class="rodape">
+                  <a href="#" data-config="site">
+                        zero1pizzaria.com.br
+                  </a>
+                  <p>
+                        Zero1 Pizzaria &copy;
+                        <span id="ano"></span>
+                         • Todos os direitos reservados Bt.Tech
+                  </p>
+            </footer>
+      </main>
+    <dialog id="horario-modal" class="modal">
+      <h2>Horário de Atendimento</h2>
+      <p>Segunda Feira: Fechado</p>
+      <p>Terça á Domingo: 18:00 as 23:00</p>
+      <form method="dialog">
+            <button class="fechar-modal">Fechar</button>
+      </form>
+    </dialog>
+    
+    <dialog id="entrega-modal" class="modal">
+
+    <h2>Taxas e área de entrega</h2>
+
+    <p>
+        Consulte nossa equipe para verificar
+        a disponibilidade e o valor da entrega
+        para seu endereço.
+    </p>
+
+    <a href="#" class="consultar" data-config="whatsapp">
+        Consultar pelo WhatsApp
+    </a>
+
+    <form method="dialog">
+        <button class="fechar-modal">Fechar</button>
+    </form>
+
+</dialog>
+
+</body>
+</html>
