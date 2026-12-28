@@ -190,6 +190,7 @@ btnProximo.addEventListener('click', () => {
 
 });
 
+
 btnAnterior.addEventListener('click', () => {
 
     indiceAtual--;
@@ -203,11 +204,17 @@ btnAnterior.addEventListener('click', () => {
     atualizarPromocao();
 
 });
+
+// Inicializa o carrossel de promoções
+atualizarPromocao();
+
+// Sistema de avaliação
 const estrelas = document.querySelectorAll('.estrelas button');
 
 const textoAvaliacao = document.getElementById('texto-avaliacao');
 
 let notaSelecionada = 0;
+
 
 const classificacoes = [
     'Selecione uma nota',
