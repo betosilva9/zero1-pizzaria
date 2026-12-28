@@ -465,3 +465,236 @@ button:focus-visible {
     }
 
 }
+
+#promocoes-modal {
+    width: 90%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+
+    margin: auto;
+    background-color: #1A1A1A;
+    border: 1px solid #FFC700;
+    border-radius: 16px;
+    color: #FFFFFF;
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-cabecalho h2 {
+    font-size: 18px;
+    color: #FFC700;
+    margin: 0;
+}
+
+.btn-fechar {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.carrossel {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.carrossel img {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+#promocoes-modal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.carrossel {
+    position: relative;
+}
+
+.anterior,
+.proximo {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.8);
+    color: #FFC700;
+
+    border: 1px solid #FFC700;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.anterior {
+    left: 10px;
+}
+
+.proximo {
+    right: 10px;
+}
+
+.anterior:hover,
+.proximo:hover {
+    background: #FFC700;
+    color: #0D0D0D;
+}
+
+#contador-promocao {
+    text-align: center;
+    color: #FFC700;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.btn-promocao {
+    display: block;
+    text-align: center;
+
+    background-color: #E61919;
+    color: #FFFFFF;
+
+    padding: 14px;
+    border-radius: 10px;
+
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-promocao:hover {
+    background-color: #B91414;
+}
+
+#avaliacao-modal {
+    width: 90%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    margin: auto;
+    padding: 25px;
+
+    background: #1A1A1A;
+    border: 1px solid #FFC700;
+    border-radius: 16px;
+
+    color: #FFFFFF;
+}
+
+.descricao-avaliacao {
+    text-align: center;
+    font-size: 14px;
+    color: #B5B5B5;
+    margin: 15px 0;
+}
+
+.estrelas {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.estrelas button {
+    background: transparent;
+    border: none;
+
+    font-size: 38px;
+    color: #555555;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.estrelas button.ativa {
+    color: #FFC700;
+}
+
+.estrelas button:hover {
+    transform: scale(1.15);
+}
+
+#texto-avaliacao {
+    text-align: center;
+    color: #FFC700;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+#form-avaliacao label {
+    display: block;
+    font-size: 13px;
+    margin: 15px 0 6px;
+}
+
+#form-avaliacao input,
+#form-avaliacao textarea {
+    width: 100%;
+    padding: 12px;
+
+    background: #0D0D0D;
+    color: #FFFFFF;
+
+    border: 1px solid #333333;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#form-avaliacao input:focus,
+#form-avaliacao textarea:focus {
+    outline: 1px solid #FFC700;
+    border-color: #FFC700;
+}
+
+#form-avaliacao textarea {
+    resize: vertical;
+}
+
+.btn-avaliar {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+
+    background: #25D366;
+    color: #0D0D0D;
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-avaliar:hover {
+    background: #1DB954;
+}
+
+#avaliacao-modal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}

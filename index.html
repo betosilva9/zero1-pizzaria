@@ -68,14 +68,20 @@
                          </div>
                           <i class="fa-solid fa-chevron-right seta"></i>
                   </a>
-                  <a href="#" class="link-card promocoes" data-config="promocoes">
-                         <i class="fa-solid fa-fire icone"></i>
-                         <div class="link-texto">
-                              <h2>Combo &amp; Promoção da Semana</h2>
-                              <p>Confira as ofertas exclusivas de hoje</p>
-                         </div>
-                         <i class="fa-solid fa-chevron-right seta"></i>
-                  </a>
+      <button type="button"
+            class="link-card promocoes"
+            data-modal="promocoes-modal">
+
+      <i class="fa-solid fa-fire icone"></i>
+
+      <div class="link-texto">
+            <h2>Combo &amp; Promoção da Semana</h2>
+            <p>Confira as ofertas exclusivas de hoje</p>
+      </div>
+
+      <i class="fa-solid fa-chevron-right seta"></i>
+
+      </button>
                   <button type="button" class="link-card" data-modal="entrega-modal">
                         <i class="fa-solid fa-motorcycle icone"></i>
                         <div class="link-texto">
@@ -94,14 +100,22 @@
                    <i class="fa-solid fa-chevron-right seta"></i>
                </button>
 
-               <a href="#" class="link-card avaliacao" data-config="avaliacao">
-                  <i class="fa-solid fa-star icone"></i>
-                  <div class="link-texto">
-                        <h2>Deixe sua Avaliação</h2>
-                        <p>Sua opnião é muito importante para nós</p>
-                  </div>
-                   <i class="fa-solid fa-chevron-right seta"></i>
-               </a>
+               
+<button type="button"
+        class="link-card avaliacao"
+        data-modal="avaliacao-modal">
+
+    <i class="fa-solid fa-star icone"></i>
+
+    <div class="link-texto">
+        <h2>Deixe sua Avaliação</h2>
+        <p>Sua opinião é muito importante para nós</p>
+    </div>
+
+    <i class="fa-solid fa-chevron-right seta"></i>
+
+</button>
+
             </nav>
             <div class="redes-sociais">
                   <a href="#" data-config="instagram" aria-label="Instagram">
@@ -151,6 +165,133 @@
 
     <form method="dialog">
         <button class="fechar-modal">Fechar</button>
+    </form>
+
+</dialog>
+
+<dialog id="promocoes-modal" class="modal">
+
+    <div class="modal-cabecalho">
+
+        <h2>Promoções da Semana</h2>
+
+        <form method="dialog">
+            <button class="btn-fechar" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </form>
+
+    </div>
+
+    
+<div class="carrossel">
+
+    <img src="assets/promocoes/promo1.png"
+         id="imagem-promocao"
+         alt="Promoção da Semana Zero1 Pizzaria">
+
+    <button type="button"
+            class="anterior"
+            id="anterior"
+            aria-label="Promoção anterior">
+
+        <i class="fa-solid fa-chevron-left"></i>
+
+    </button>
+
+    <button type="button"
+            class="proximo"
+            id="proximo"
+            aria-label="Próxima promoção">
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+    </button>
+
+</div>
+
+<p id="contador-promocao" aria-live="polite">1 de 3</p>
+
+<a id="pedir-promocao"
+   class="btn-promocao"
+   href="#"
+   target="_blank"
+   rel="noopener noreferrer">
+
+    <i class="fa-brands fa-whatsapp"></i>
+    Quero aproveitar
+
+</a>
+
+</dialog>
+
+<dialog id="avaliacao-modal" class="modal">
+
+    <div class="modal-cabecalho">
+
+        <h2>Avalie sua experiência</h2>
+
+        <form method="dialog">
+
+            <button class="btn-fechar" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+    <p class="descricao-avaliacao">
+        Como foi sua experiência com a Zero1 Pizzaria?
+    </p>
+
+    <form id="form-avaliacao">
+
+        <div class="estrelas" role="group" aria-label="Nota">
+
+            <button type="button" data-nota="1"
+                    aria-label="1 estrela" aria-pressed="false">★</button>
+
+            <button type="button" data-nota="2"
+                    aria-label="2 estrelas" aria-pressed="false">★</button>
+
+            <button type="button" data-nota="3"
+                    aria-label="3 estrelas" aria-pressed="false">★</button>
+
+            <button type="button" data-nota="4"
+                    aria-label="4 estrelas" aria-pressed="false">★</button>
+
+            <button type="button" data-nota="5"
+                    aria-label="5 estrelas" aria-pressed="false">★</button>
+
+        </div>
+
+        <p id="texto-avaliacao" role="status">
+            Selecione uma nota
+        </p>
+
+        <label for="nome-cliente">Seu nome</label>
+
+        <input type="text"
+               id="nome-cliente"
+               placeholder="Digite seu nome"
+               maxlength="80"
+               required>
+
+        <label for="comentario">Seu comentário (opcional)</label>
+
+        <textarea id="comentario"
+                  placeholder="Conte-nos sobre sua experiência..."
+                  maxlength="500"
+                  rows="4"></textarea>
+
+        <button type="submit" class="btn-avaliar">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            Enviar avaliação
+
+        </button>
+
     </form>
 
 </dialog>

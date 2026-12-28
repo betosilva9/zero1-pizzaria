@@ -142,3 +142,163 @@ document.querySelectorAll('[data-modal]').forEach(botao => {
 
 document.getElementById('ano').textContent =
     new Date().getFullYear();
+const imagensPromocionais = [
+    'assets/promocoes/promo1.png',
+    'assets/promocoes/promo2.png',
+    'assets/promocoes/promo3.png'
+];
+
+let indiceAtual = 0;
+
+const imagemPromocao = document.getElementById('imagem-promocao');
+
+const contador = document.getElementById('contador-promocao');
+
+const btnAnterior = document.getElementById('anterior');
+
+const btnProximo = document.getElementById('proximo');
+
+const btnPedirPromocao = document.getElementById('pedir-promocao');
+
+function atualizarPromocao() {
+
+    imagemPromocao.src =
+        imagensPromocionais[indiceAtual];
+
+    contador.textContent =
+        `${indiceAtual + 1} de ${imagensPromocionais.length}`;
+
+    const mensagem = encodeURIComponent(
+        `Olá! Gostaria de saber mais sobre a promoção ${indiceAtual + 1}.`
+    );
+
+    btnPedirPromocao.href =
+        `https://wa.me/${configuracao.telefone}?text=${mensagem}`;
+
+}
+btnProximo.addEventListener('click', () => {
+
+    indiceAtual++;
+
+    if (indiceAtual >= imagensPromocionais.length) {
+
+        indiceAtual = 0;
+
+    }
+
+    atualizarPromocao();
+
+});
+
+btnAnterior.addEventListener('click', () => {
+
+    indiceAtual--;
+
+    if (indiceAtual < 0) {
+
+        indiceAtual = imagensPromocionais.length - 1;
+
+    }
+
+    atualizarPromocao();
+
+});
+const estrelas = document.querySelectorAll('.estrelas button');
+
+const textoAvaliacao = document.getElementById('texto-avaliacao');
+
+let notaSelecionada = 0;
+
+const classificacoes = [
+    'Selecione uma nota',
+    'Muito ruim',
+    'Ruim',
+    'Regular',
+    'Muito bom',
+    'Excelente!'
+];
+
+estrelas.forEach(estrela => {
+
+    estrela.addEventListener('click', () => {
+
+        notaSelecionada = Number(estrela.dataset.nota);
+
+        estrelas.forEach(item => {
+
+            const nota = Number(item.dataset.nota);
+
+            if (nota <= notaSelecionada) {
+
+                item.classList.add('ativa');
+
+            } else {
+
+                item.classList.remove('ativa');
+
+            }
+
+            item.setAttribute(
+                'aria-pressed',
+                nota === notaSelecionada
+            );
+
+        });
+
+        textoAvaliacao.textContent =
+            classificacoes[notaSelecionada];
+
+    });
+
+});
+
+
+const formAvaliacao =
+    document.getElementById('form-avaliacao');
+
+
+formAvaliacao.addEventListener('submit', evento => {
+
+    evento.preventDefault();
+
+    if (notaSelecionada === 0) {
+
+        alert('Por favor, selecione uma nota.');
+
+        return;
+    }
+
+    const nome =
+        document.getElementById('nome-cliente').value.trim();
+
+    const comentario =
+        document.getElementById('comentario').value.trim();
+
+    if (nome === '') {
+
+        alert('Por favor, informe seu nome.');
+
+        return;
+    }
+
+    const mensagemAvaliacao = `
+🍕 AVALIAÇÃO ZERO1 PIZZARIA
+
+Cliente: ${nome}
+
+Nota: ${notaSelecionada}/5
+
+Classificação: ${classificacoes[notaSelecionada]}
+
+Comentário: ${comentario || 'Sem comentário'}
+    `;
+
+    const mensagemCodificada =
+        encodeURIComponent(mensagemAvaliacao);
+
+    const url =
+        `https://wa.me/${configuracao.telefone}?text=${mensagemCodificada}`;
+
+    window.open(url, '_blank', 'noopener,noreferrer');
+
+});
